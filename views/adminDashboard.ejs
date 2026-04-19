@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Vantage</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="bg-gray-800 rounded-lg shadow-xl p-6 mb-8 border border-gray-700">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <i data-lucide="shield" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-bold text-white mb-2">Admin Dashboard</h1>
+                        <p class="text-gray-300">Welcome back, <%= admin.name %>!</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <p class="text-sm text-gray-400">Role: <span class="font-semibold text-blue-400"><%= admin.role %></span></p>
+                    <div class="flex space-x-4 mt-2">
+                        <a href="/posts" class="text-blue-400 hover:text-blue-300 font-medium text-sm flex items-center space-x-1">
+                            <i data-lucide="message-square" class="w-4 h-4"></i>
+                            <span>Posts</span>
+                        </a>
+                        <a href="/auth/logout" class="text-red-400 hover:text-red-300 font-medium text-sm flex items-center space-x-1">
+                            <i data-lucide="log-out" class="w-4 h-4"></i>
+                            <span>Logout</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Users Section -->
+            <div class="bg-gray-800 rounded-lg shadow-xl p-6 border border-gray-700">
+                <h2 class="text-2xl font-bold text-white mb-6 flex items-center">
+                    <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center mr-3">
+                        <i data-lucide="users" class="w-5 h-5 text-white"></i>
+                    </div>
+                    Active Users
+                </h2>
+                <div class="space-y-4 max-h-96 overflow-y-auto">
+                    <% users.forEach(user => { %>
+                        <div class="bg-gray-700 border border-gray-600 rounded-lg p-4 hover:bg-gray-650 transition-colors duration-200">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h3 class="font-semibold text-white"><%= user.name %></h3>
+                                    <p class="text-sm text-gray-300"><%= user.email %></p>
+                                    <span class="inline-block bg-<%= user.role === 'admin' ? 'red' : 'green' %>-900 text-<%= user.role === 'admin' ? 'red' : 'green' %>-300 text-xs px-2 py-1 rounded-full mt-1 border border-<%= user.role === 'admin' ? 'red' : 'green' %>-700">
+                                        <%= user.role %>
+                                    </span>
+                                </div>
+                                <% if (user._id.toString() !== admin._id.toString()) { %>
+                                    <form action="/secure/delete" method="POST" class="inline">
+                                        <input type="hidden" name="userId" value="<%= user._id %>">
+                                        <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded-lg text-sm transition-colors duration-200 flex items-center space-x-1">
+                                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                            <span>Delete</span>
+                                        </button>
+                                    </form>
+                                <% } %>
+                            </div>
+                        </div>
+                    <% }); %>
+                </div>
+            </div>
+
+            <!-- Audit Logs Section -->
+            <div class="bg-gray-800 rounded-lg shadow-xl p-6 border border-gray-700">
+                <h2 class="text-2xl font-bold text-white mb-6 flex items-center">
+                    <div class="w-8 h-8 bg-orange-600 rounded-lg flex items-center justify-center mr-3">
+                        <i data-lucide="file-text" class="w-5 h-5 text-white"></i>
+                    </div>
+                    Recent Activity
+                </h2>
+                <div class="space-y-4 max-h-96 overflow-y-auto">
+                    <% audits.forEach(audit => { %>
+                        <div class="bg-gray-700 border border-gray-600 rounded-lg p-4 hover:bg-gray-650 transition-colors duration-200">
+                            <div class="flex justify-between items-start">
+                                <div class="flex-1">
+                                    <p class="font-medium text-white"><%= audit.action %></p>
+                                    <p class="text-sm text-gray-300">
+                                        <% if (audit.user) { %>
+                                            By: <%= audit.user.name %> (<%= audit.user.email %>)
+                                        <% } else { %>
+                                            By: Unknown User
+                                        <% } %>
+                                    </p>
+                                    <p class="text-xs text-gray-400"><%= new Date(audit.createdAt).toLocaleString() %></p>
+                                </div>
+                                <span class="bg-orange-900 text-orange-300 text-xs px-2 py-1 rounded-full border border-orange-700">
+                                    <%= audit.method %>
+                                </span>
+                            </div>
+                        </div>
+                    <% }); %>
+                </div>
+            </div>
+        </div>
+
+        <!-- Restore Section -->
+        <div class="bg-gray-800 rounded-lg shadow-xl p-6 mt-8 border border-gray-700">
+            <h2 class="text-2xl font-bold text-white mb-6 flex items-center">
+                <div class="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center mr-3">
+                    <i data-lucide="refresh-ccw" class="w-5 h-5 text-white"></i>
+                </div>
+                Restore Users
+            </h2>
+            <form action="/secure/restore" method="POST" class="flex gap-4">
+                <input type="text" name="userId" placeholder="Enter User ID to restore"
+                       class="flex-1 px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent text-white placeholder-gray-400">
+                <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg transition-colors duration-200 flex items-center space-x-1">
+                    <i data-lucide="refresh-ccw" class="w-4 h-4"></i>
+                    <span>Restore</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

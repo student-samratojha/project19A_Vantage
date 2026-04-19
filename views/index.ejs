@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vantage - User Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-gray-800 border-b border-gray-700 sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <i data-lucide="briefcase" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold text-white">Vantage</h1>
+                </div>
+                <div class="space-x-4">
+                    <a href="/auth/login" class="text-gray-300 hover:text-blue-400 transition-colors duration-200 font-medium">Sign in</a>
+                    <a href="/auth/register" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition-colors duration-200 font-medium">Join now</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="container mx-auto px-4 py-16 text-center">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-5xl md:text-6xl font-bold text-white mb-6">
+                Welcome to <span class="text-blue-400">Vantage</span>
+            </h1>
+            <p class="text-xl text-gray-300 mb-8 leading-relaxed">
+                A comprehensive user management and social platform built with modern technologies.
+                Connect, manage, and engage with your community.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="/auth/register" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg transition-all duration-200 font-semibold text-lg">
+                    Get started
+                </a>
+                <a href="#features" class="border border-gray-600 text-gray-300 hover:bg-gray-800 px-8 py-4 rounded-lg transition-all duration-200 font-semibold text-lg">
+                    Learn more
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="container mx-auto px-4 py-16">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-white mb-4">Powerful Features</h2>
+            <p class="text-xl text-gray-300">Everything you need for modern user management and community engagement</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Authentication -->
+            <div class="bg-gray-800 rounded-lg p-8 hover:bg-gray-750 transition-colors duration-300 border border-gray-700">
+                <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mb-6">
+                    <i data-lucide="shield" class="w-6 h-6 text-white"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-4">Secure Authentication</h3>
+                <p class="text-gray-300 leading-relaxed">
+                    JWT-based authentication with access and refresh tokens. Secure cookie storage and bcrypt password hashing for maximum security.
+                </p>
+            </div>
+
+            <!-- Role-Based Access -->
+            <div class="bg-gray-800 rounded-lg p-8 hover:bg-gray-750 transition-colors duration-300 border border-gray-700">
+                <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mb-6">
+                    <i data-lucide="users" class="w-6 h-6 text-white"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-4">Role-Based Access</h3>
+                <p class="text-gray-300 leading-relaxed">
+                    Two-tier user system with Admin and User roles. Comprehensive access control and permissions.
+                </p>
+            </div>
+
+            <!-- User Management -->
+            <div class="bg-gray-800 rounded-lg p-8 hover:bg-gray-750 transition-colors duration-300 border border-gray-700">
+                <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mb-6">
+                    <i data-lucide="settings" class="w-6 h-6 text-white"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-4">User Management</h3>
+                <p class="text-gray-300 leading-relaxed">
+                    Complete user lifecycle management including registration, soft delete, and restoration capabilities.
+                </p>
+            </div>
+
+            <!-- Audit Logging -->
+            <div class="bg-gray-800 rounded-lg p-8 hover:bg-gray-750 transition-colors duration-300 border border-gray-700">
+                <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mb-6">
+                    <i data-lucide="file-text" class="w-6 h-6 text-white"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-4">Audit Logging</h3>
+                <p class="text-gray-300 leading-relaxed">
+                    Comprehensive audit trail tracking all user actions for compliance and security monitoring.
+                </p>
+            </div>
+
+            <!-- Community Posts -->
+            <div class="bg-gray-800 rounded-lg p-8 hover:bg-gray-750 transition-colors duration-300 border border-gray-700">
+                <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mb-6">
+                    <i data-lucide="message-square" class="w-6 h-6 text-white"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-4">Community Posts</h3>
+                <p class="text-gray-300 leading-relaxed">
+                    Social posting platform with user-generated content, comments, and likes for community engagement.
+                </p>
+            </div>
+
+            <!-- Modern UI -->
+            <div class="bg-gray-800 rounded-lg p-8 hover:bg-gray-750 transition-colors duration-300 border border-gray-700">
+                <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mb-6">
+                    <i data-lucide="monitor" class="w-6 h-6 text-white"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-4">Modern Interface</h3>
+                <p class="text-gray-300 leading-relaxed">
+                    Beautiful, responsive design with dark theme optimized for professional user experience.
+                </p>
+            </div>
+
+            <!-- Database Integration -->
+            <div class="bg-gray-800 rounded-lg p-8 hover:bg-gray-750 transition-colors duration-300 border border-gray-700">
+                <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mb-6">
+                    <i data-lucide="database" class="w-6 h-6 text-white"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-4">MongoDB Integration</h3>
+                <p class="text-gray-300 leading-relaxed">
+                    Robust MongoDB database with Mongoose ODM. Efficient data modeling and relationships for scalable user management.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section class="bg-gray-800 py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4">Built With Modern Technologies</h2>
+                <p class="text-xl text-gray-300">Leveraging the latest in web development</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-green-600 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="code" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="font-semibold text-white">Node.js</h3>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-600 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="server" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="font-semibold text-white">Express</h3>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-green-700 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="database" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="font-semibold text-white">MongoDB</h3>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-purple-600 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="key" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="font-semibold text-white">JWT</h3>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-cyan-600 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="palette" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="font-semibold text-white">Tailwind</h3>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-orange-600 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="file-code" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="font-semibold text-white">EJS</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="container mx-auto px-4 py-16 text-center">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-4xl font-bold text-white mb-6">Ready to Join the Community?</h2>
+            <p class="text-xl text-gray-300 mb-8">
+                Connect with users, share your thoughts, and manage your community with Vantage.
+            </p>
+            <a href="/auth/register" class="bg-blue-600 hover:bg-blue-700 text-white px-10 py-4 rounded-lg transition-all duration-200 font-semibold text-lg inline-block">
+                Join the Community
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 border-t border-gray-700 py-8">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex items-center justify-center space-x-3 mb-4">
+                <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                    <i data-lucide="briefcase" class="w-5 h-5 text-white"></i>
+                </div>
+                <span class="text-xl font-bold text-white">Vantage</span>
+            </div>
+            <p class="text-gray-400">© 2026 Vantage. User Management & Social Platform - Built with modern technologies.</p>
+        </div>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

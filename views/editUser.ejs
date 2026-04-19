@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile - Vantage</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="bg-gray-800 rounded-lg shadow-xl p-6 mb-8 border border-gray-700">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <i data-lucide="user" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-bold text-white mb-2">Edit Profile</h1>
+                        <p class="text-gray-300">Update your personal information</p>
+                    </div>
+                </div>
+                <a href="/secure/<%= user.role %>" class="text-blue-400 hover:text-blue-300 font-medium flex items-center space-x-1">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span>Back to Dashboard</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Edit Form -->
+        <div class="bg-gray-800 rounded-lg shadow-xl p-8 border border-gray-700">
+            <form action="/secure/edit" method="POST" class="space-y-6">
+                <input type="hidden" name="id" value="<%= user._id %>">
+
+                <!-- Basic Info -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Full Name</label>
+                        <input type="text" id="name" name="name" value="<%= user.name %>"
+                               class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-white placeholder-gray-400 transition-all duration-200">
+                    </div>
+
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email (Read-only)</label>
+                        <input type="email" id="email" value="<%= user.email %>" readonly
+                               class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-gray-400 cursor-not-allowed">
+                    </div>
+                </div>
+
+                <!-- Bio -->
+                <div>
+                    <label for="bio" class="block text-sm font-medium text-gray-300 mb-2">Bio</label>
+                    <textarea id="bio" name="bio" rows="4"
+                              class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-white placeholder-gray-400 transition-all duration-200 resize-none"
+                              placeholder="Tell us about yourself..."><%= user.bio || '' %></textarea>
+                </div>
+
+                <!-- Skills -->
+                <div>
+                    <label for="skills" class="block text-sm font-medium text-gray-300 mb-2">Skills (comma-separated)</label>
+                    <input type="text" id="skills" name="skills" value="<%= user.skills ? user.skills.join(', ') : '' %>"
+                           class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-white placeholder-gray-400 transition-all duration-200"
+                           placeholder="e.g., JavaScript, Node.js, React">
+                </div>
+
+                <!-- Education -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="education" class="block text-sm font-medium text-gray-300 mb-2">Education Level</label>
+                        <select id="education" name="education"
+                                class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-white transition-all duration-200">
+                            <option value="" class="bg-gray-700">Select education level</option>
+                            <option value="High School" <%= user.education === 'High School' ? 'selected' : '' %> class="bg-gray-700">High School</option>
+                            <option value="Bachelor's" <%= user.education === "Bachelor's" ? 'selected' : '' %> class="bg-gray-700">Bachelor's Degree</option>
+                            <option value="Master's" <%= user.education === "Master's" ? 'selected' : '' %> class="bg-gray-700">Master's Degree</option>
+                            <option value="PhD" <%= user.education === 'PhD' ? 'selected' : '' %> class="bg-gray-700">PhD</option>
+                            <option value="Other" <%= user.education === 'Other' ? 'selected' : '' %> class="bg-gray-700">Other</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="college" class="block text-sm font-medium text-gray-300 mb-2">College/University</label>
+                        <input type="text" id="college" name="college" value="<%= user.college || '' %>"
+                               class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-white placeholder-gray-400 transition-all duration-200"
+                               placeholder="Enter your college/university">
+                    </div>
+                </div>
+
+                <!-- Profile Images -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="profilePic" class="block text-sm font-medium text-gray-300 mb-2">Profile Picture URL</label>
+                        <input type="url" id="profilePic" name="profilePic" value="<%= user.profilePic || '' %>"
+                               class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-white placeholder-gray-400 transition-all duration-200"
+                               placeholder="https://example.com/profile.jpg">
+                    </div>
+
+                    <div>
+                        <label for="coverImage" class="block text-sm font-medium text-gray-300 mb-2">Cover Image URL</label>
+                        <input type="url" id="coverImage" name="coverImage" value="<%= user.coverImage || '' %>"
+                               class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-white placeholder-gray-400 transition-all duration-200"
+                               placeholder="https://example.com/cover.jpg">
+                    </div>
+                </div>
+
+                <!-- Submit Buttons -->
+                <div class="flex space-x-4 pt-6 border-t border-gray-700">
+                    <button type="submit"
+                            class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3 px-4 rounded-lg transition-all duration-200 font-medium flex items-center justify-center space-x-2">
+                        <i data-lucide="save" class="w-4 h-4"></i>
+                        <span>Save Changes</span>
+                    </button>
+                    <a href="/secure/<%= user.role %>"
+                       class="flex-1 border border-gray-600 text-gray-300 hover:bg-gray-800 py-3 px-4 rounded-lg transition-all duration-200 font-medium text-center flex items-center justify-center space-x-2">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                        <span>Cancel</span>
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
